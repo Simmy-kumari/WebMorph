@@ -1,0 +1,23 @@
+// Small static sample dataset for the ~20-widget "normal" dashboard comparison view.
+export const NORMAL_DASHBOARD_WIDGETS = [
+  { id: 'w-1', title: 'Total Revenue', value: '₹42.8L', category: 'Finance' },
+  { id: 'w-2', title: 'Active Users', value: '18,420', category: 'Growth' },
+  { id: 'w-3', title: 'Pending Tickets', value: '34', category: 'Support' },
+  { id: 'w-4', title: 'Gateway Latency', value: '412 ms', category: 'Infra' },
+  { id: 'w-5', title: 'Daily Orders', value: '1,284', category: 'Sales' },
+  { id: 'w-6', title: 'Refund Queue', value: '9', category: 'Finance' },
+  { id: 'w-7', title: 'Deploy Pipeline', value: 'Healthy', category: 'DevOps' },
+  { id: 'w-8', title: 'Disk Usage', value: '64%', category: 'Infra' },
+  { id: 'w-9', title: 'Sprint Velocity', value: '42 pts', category: 'Engineering' },
+  { id: 'w-10', title: 'Conversion Rate', value: '3.4%', category: 'Growth' },
+  { id: 'w-11', title: 'Newsletter Signups', value: '612', category: 'Marketing' },
+  { id: 'w-12', title: 'API Uptime', value: '99.91%', category: 'Infra' },
+  { id: 'w-13', title: 'Top Region', value: 'Bengaluru', category: 'Sales' },
+  { id: 'w-14', title: 'Cart Abandonment', value: '27%', category: 'Sales' },
+  { id: 'w-15', title: 'Open PRs', value: '11', category: 'Engineering' },
+  { id: 'w-16', title: 'CSAT Score', value: '4.6 / 5', category: 'Support' },
+  { id: 'w-17', title: 'Failed Logins', value: '19', category: 'Security' },
+  { id: 'w-18', title: 'Cloud Spend', value: '₹1.9L', category: 'Finance' },
+  { id: 'w-19', title: 'Cache Hit Ratio', value: '91.2%', category: 'Infra' },
+  { id: 'w-20', title: 'Scheduled Reports', value: '4', category: 'Analytics' },
+]

@@ -1,0 +1,19 @@
+# Environment files
+.env
+**/.env
+!.env.example
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+.pytest_cache/
+Backend/storage/
+venv/
+.venv/
+
+# Node / Vite
+node_modules/
+Frontend/dist/
+Backend/staticfiles/
