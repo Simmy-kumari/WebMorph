@@ -11,17 +11,14 @@ from fastapi.responses import RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
-from .config import RESEND_API_KEY, RESEND_FROM_EMAIL
 
 from .config import (
     FRONTEND_URL,
     GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET,
     GOOGLE_REDIRECT_URI,
-    SMTP_HOST,
-    SMTP_PASSWORD,
-    SMTP_PORT,
-    SMTP_USER,
+    RESEND_API_KEY,
+    RESEND_FROM_EMAIL,
 )
 from .database import get_db
 from .models import EmailOtp, User, UserPreference
