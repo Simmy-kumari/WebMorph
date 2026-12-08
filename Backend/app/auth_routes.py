@@ -11,6 +11,9 @@ from fastapi.responses import RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
+import httpx
+from .config import RESEND_API_KEY, RESEND_FROM_EMAIL
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from .config import (
     FRONTEND_URL,
@@ -57,23 +60,45 @@ class VerifyOtpRequest(BaseModel):
 
 
 def _send_otp_email(to_email: str, code: str) -> bool:
-    """Send OTP via SMTP if SMTP_USER and SMTP_PASSWORD are configured."""
-    if not SMTP_USER or not SMTP_PASSWORD:
+    """Send OTP using the Resend email API."""
+    if not RESEND_API_KEY:
+        logging.error("RESEND_API_KEY is not configured.")
         return False
-    msg = EmailMessage()
-    msg['Subject'] = 'Your WebMorph Verification Code'
-    msg['From'] = SMTP_USER
-    msg['To'] = to_email
-    msg.set_content(f'Your WebMorph one-time verification code is: {code}\nIt expires in 5 minutes.')
+
     try:
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10) as server:
-            server.starttls()
-            server.login(SMTP_USER, SMTP_PASSWORD)
-            server.send_message(msg)
+        response = httpx.post(
+            "https://api.resend.com/emails",
+            headers={
+                "Authorization": f"Bearer {RESEND_API_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "from": RESEND_FROM_EMAIL,
+                "to": [to_email],
+                "subject": "Your WebMorph Verification Code",
+                "text": (
+                    f"Your WebMorph verification code is: {code}\n"
+                    "It expires in 5 minutes."
+                ),
+            },
+            timeout=15.0,
+        )
+
+        if response.status_code not in (200, 201):
+            logging.error(
+                "Resend email failed: HTTP %s - %s",
+                response.status_code,
+                response.text[:500],
+            )
+            return False
+
+        logging.info("OTP email accepted by Resend.")
         return True
+
     except Exception as exc:
-        logging.warning('SMTP OTP send failed: %s', exc)
+        logging.exception("Resend email request failed: %s", exc)
         return False
+
 
 
 def _issue_otp(email: str, db: Session) -> tuple[str, bool]:
