@@ -12,7 +12,6 @@ from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 from .config import RESEND_API_KEY, RESEND_FROM_EMAIL
-from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from .config import (
     FRONTEND_URL,
